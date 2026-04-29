@@ -1,0 +1,308 @@
+ <!doctype html>
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>运营中心 - 关键数据分析</title>
+   <link rel="stylesheet" href="./assets/app.css" />
+ </head>
+ <body>
+   <div class="shell">
+     <header class="topbar">
+       <a class="brand" href="./index.html">
+         <span class="brand-badge" aria-hidden="true"></span>
+         <span>营销内容与数据管理系统</span>
+       </a>
+       <div class="top-actions">
+        <span class="chip">模块：运营中心</span>
+        <span class="chip">页面：关键数据分析</span>
+         <button class="btn" data-action="export" data-export-name="key_metrics">导出Excel</button>
+       </div>
+     </header>
+ 
+     <div class="layout">
+       <aside class="sidebar" aria-label="侧边栏导航">
+        <div class="nav-group">
+          <a class="nav-parent" href="./tasks_calendar.html"><span>营销日历</span></a>
+        </div>
+
+        <div class="nav-group">
+          <a class="nav-parent" href="./tasks_manage.html"><span>任务中心</span></a>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-parent open" type="button" data-collapse="create" aria-expanded="true">
+            <span>内容创作</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-sub" data-collapse-panel="create">
+            <a class="nav-item sub" href="./ai_create.html"><span>AI创作</span><small>AI</small></a>
+            <a class="nav-item sub" href="./dealer_create.html"><span>经销商内容创作</span><small>Dealer</small></a>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <a class="nav-parent" href="./content_center.html"><span>素材中心</span></a>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-parent open" type="button" data-collapse="ops" aria-expanded="true">
+            <span>运营中心</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-sub" data-collapse-panel="ops">
+            <a class="nav-item sub" href="./analytics_accounts.html"><span>经销商账号分析</span><small>Accounts</small></a>
+            <a class="nav-item sub" href="./analytics_key_metrics.html"><span>关键数据分析</span><small>Key</small></a>
+            <a class="nav-item sub" href="./task_data_analysis.html"><span>任务数据分析</span><small>Tasks</small></a>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-parent open" type="button" data-collapse="admin" aria-expanded="true">
+            <span>管理中心</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-sub" data-collapse-panel="admin">
+            <a class="nav-item sub" href="./admin_accounts.html"><span>账号管理</span><small>RBAC</small></a>
+            <a class="nav-item sub" href="./admin_audit_rules.html"><span>审核管理</span><small>Rules</small></a>
+            <a class="nav-item sub" href="./admin_llm_models.html"><span>大模型管理</span><small>LLM</small></a>
+          </div>
+        </div>
+       </aside>
+ 
+       <main class="content" aria-label="主内容">
+         <div class="page-head">
+           <div>
+            <h1 class="page-title">关键数据分析</h1>
+             <p class="page-sub">按平台汇总基础数据与发布/观看数据，支持筛选、时间维度切换与导出。用于复盘投放效果与优化素材策略。</p>
+           </div>
+           <div class="hstack">
+            <a class="btn" href="./analytics_accounts.html">返回经销商账号分析</a>
+             <button class="btn primary" data-toast="已生成复盘报告（原型）">生成复盘</button>
+           </div>
+         </div>
+ 
+         <section class="card pad">
+           <div class="toolbar">
+             <div class="filters">
+               <label class="field">组织 <input type="text" placeholder="品牌/终端商/门店" /></label>
+               <label class="field">统计周期
+                 <select>
+                   <option>近7天</option>
+                   <option selected>近30天</option>
+                   <option>近90天</option>
+                   <option>自定义</option>
+                 </select>
+               </label>
+               <label class="field">时间范围 <input type="date" /> <span class="muted">至</span> <input type="date" /></label>
+               <label class="field">账号范围
+                 <select>
+                   <option>全部账号</option>
+                   <option>仅活跃账号</option>
+                   <option>仅不活跃账号</option>
+                 </select>
+               </label>
+             </div>
+             <div class="hstack">
+               <button class="btn" data-toast="已应用筛选（原型）">筛选</button>
+               <button class="btn" data-toast="已重置筛选（原型）">重置</button>
+             </div>
+           </div>
+ 
+           <div class="tabs" data-tabs="metricTab" aria-label="平台标签页">
+             <button class="tab" type="button" data-tab="douyin">抖音</button>
+             <button class="tab" type="button" data-tab="kuaishou">快手</button>
+             <button class="tab" type="button" data-tab="shipinhao">视频号</button>
+             <button class="tab" type="button" data-tab="xiaohongshu">小红书</button>
+           </div>
+ 
+           <section class="grid cols-3" style="margin-top:12px" aria-label="基础指标">
+             <div class="kpi">
+               <div class="label">账号数</div>
+               <div class="value">248</div>
+               <div class="badge"><span class="dot"></span>全平台</div>
+             </div>
+             <div class="kpi">
+               <div class="label">总粉丝</div>
+               <div class="value">1,286,400</div>
+               <div class="badge"><span class="dot ok"></span>近30天 +42,100</div>
+             </div>
+             <div class="kpi">
+               <div class="label">总发布量</div>
+               <div class="value">1,204</div>
+               <div class="badge"><span class="dot"></span>近30天</div>
+             </div>
+           </section>
+ 
+           <section class="split" style="margin-top:12px" aria-label="数据模块">
+             <div class="card pad">
+               <div class="toolbar">
+                 <strong>平台数据统计（占位）</strong>
+                 <div class="hstack">
+                   <span class="badge">按平台/组织筛选</span>
+                 </div>
+               </div>
+               <div class="note">
+                 平台统计建议指标：新增粉丝、播放量、互动量（赞评藏/转发）、完播率、平均观看时长、转化指标（线索/到店/私信）。
+               </div>
+               <table class="table" aria-label="平台指标表" style="margin-top:10px">
+                 <thead>
+                   <tr>
+                     <th>指标</th>
+                     <th>抖音</th>
+                     <th>快手</th>
+                     <th>视频号</th>
+                     <th>小红书</th>
+                   </tr>
+                 </thead>
+                 <tbody>
+                   <tr>
+                     <td>播放量</td>
+                     <td>8,612,340</td>
+                     <td>1,120,880</td>
+                     <td>4,382,110</td>
+                     <td>620,980</td>
+                   </tr>
+                   <tr>
+                     <td>互动量</td>
+                     <td>182,140</td>
+                     <td>24,910</td>
+                     <td>96,120</td>
+                     <td>31,440</td>
+                   </tr>
+                   <tr>
+                     <td>新增粉丝</td>
+                     <td>28,420</td>
+                     <td>3,010</td>
+                     <td>9,440</td>
+                     <td>1,230</td>
+                   </tr>
+                 </tbody>
+               </table>
+             </div>
+ 
+             <div class="card pad">
+               <div class="toolbar">
+                 <strong>发布数据统计（占位）</strong>
+                 <div class="hstack">
+                   <button class="btn" data-open="#publishDetail">查看明细</button>
+                 </div>
+               </div>
+               <div class="note">
+                 发布统计建议：按“内容类型/主题/标签/任务/组织”拆分，观察发布量与播放/互动趋势；支持按时间维度（日/月）展示趋势图并导出。
+               </div>
+               <div class="grid cols-2" style="margin-top:10px">
+                 <div class="kpi">
+                   <div class="label">发布内容数</div>
+                   <div class="value">1,204</div>
+                   <div class="badge"><span class="dot"></span>近30天</div>
+                 </div>
+                 <div class="kpi">
+                   <div class="label">平均播放</div>
+                   <div class="value">7,152</div>
+                   <div class="badge"><span class="dot ok"></span>较上期 +6%</div>
+                 </div>
+                 <div class="kpi">
+                   <div class="label">爆款内容数</div>
+                   <div class="value">46</div>
+                   <div class="badge"><span class="dot warn"></span>需复用</div>
+                 </div>
+                 <div class="kpi">
+                   <div class="label">低效内容数</div>
+                   <div class="value">128</div>
+                   <div class="badge"><span class="dot danger"></span>建议优化</div>
+                 </div>
+               </div>
+             </div>
+           </section>
+ 
+           <section class="card pad" style="margin-top:12px" data-tab-panel="metricTab" data-tab-name="douyin">
+             <div class="toolbar">
+               <strong>抖音：关键指标</strong>
+               <div class="hstack">
+                 <button class="btn" data-action="export" data-export-name="douyin_metrics">导出抖音数据</button>
+               </div>
+             </div>
+             <div class="note">该区域展示抖音平台的重点指标趋势与Top内容榜单（原型占位）。</div>
+           </section>
+ 
+           <section class="card pad" style="margin-top:12px" data-tab-panel="metricTab" data-tab-name="kuaishou" hidden>
+             <div class="toolbar"><strong>快手：关键指标</strong></div>
+             <div class="note">原型占位。</div>
+           </section>
+ 
+           <section class="card pad" style="margin-top:12px" data-tab-panel="metricTab" data-tab-name="shipinhao" hidden>
+             <div class="toolbar"><strong>视频号：关键指标</strong></div>
+             <div class="note">原型占位。</div>
+           </section>
+ 
+           <section class="card pad" style="margin-top:12px" data-tab-panel="metricTab" data-tab-name="xiaohongshu" hidden>
+             <div class="toolbar"><strong>小红书：关键指标</strong></div>
+             <div class="note">原型占位。</div>
+           </section>
+         </section>
+       </main>
+     </div>
+   </div>
+ 
+   <dialog class="modal" id="publishDetail" aria-label="发布数据明细">
+     <div class="modal-head">
+       <div class="modal-title">发布数据明细</div>
+       <button class="btn ghost" data-close>关闭</button>
+     </div>
+     <div class="modal-body vstack">
+       <div class="toolbar">
+         <div class="filters">
+           <label class="field">维度
+             <select>
+               <option>按任务</option>
+               <option>按标签</option>
+               <option>按内容类型</option>
+               <option>按组织</option>
+             </select>
+           </label>
+           <label class="field">时间维度
+             <select>
+               <option>日</option>
+               <option selected>月</option>
+             </select>
+           </label>
+         </div>
+         <div class="hstack">
+           <button class="btn" data-action="export" data-export-name="publish_detail">导出明细</button>
+         </div>
+       </div>
+       <table class="table" aria-label="明细表">
+         <thead>
+           <tr>
+             <th>维度项</th>
+             <th>发布量</th>
+             <th>播放</th>
+             <th>互动</th>
+             <th>新增粉丝</th>
+           </tr>
+         </thead>
+         <tbody>
+           <tr>
+             <td>春季上新短视频投放</td>
+             <td>42</td>
+             <td>1,240,110</td>
+             <td>24,820</td>
+             <td>4,120</td>
+           </tr>
+           <tr>
+             <td>门店直播带货排期</td>
+             <td>12</td>
+             <td>620,880</td>
+             <td>18,420</td>
+             <td>1,230</td>
+           </tr>
+         </tbody>
+       </table>
+       <div class="note">开发建议：结合账号维度与内容维度形成可追溯链路（任务 → 素材 → 发布内容 → 数据）。</div>
+     </div>
+   </dialog>
+ 
+   <script src="./assets/app.js"></script>
+ </body>
+ </html>

@@ -1,0 +1,437 @@
+ <!doctype html>
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>任务中心 - 任务管理</title>
+   <link rel="stylesheet" href="./assets/app.css" />
+ </head>
+ <body>
+   <div class="shell">
+     <header class="topbar">
+       <a class="brand" href="./index.html">
+         <span class="brand-badge" aria-hidden="true"></span>
+         <span>营销内容与数据管理系统</span>
+       </a>
+       <div class="top-actions">
+        <span class="chip">模块：任务中心</span>
+        <span class="chip">页面：任务管理</span>
+        <a class="btn" href="./tasks_calendar.html">进入营销日历</a>
+       </div>
+     </header>
+ 
+     <div class="layout">
+       <aside class="sidebar" aria-label="侧边栏导航">
+        <div class="nav-group">
+          <a class="nav-parent" href="./tasks_calendar.html"><span>营销日历</span></a>
+        </div>
+
+        <div class="nav-group">
+          <a class="nav-parent" href="./tasks_manage.html"><span>任务中心</span></a>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-parent open" type="button" data-collapse="create" aria-expanded="true">
+            <span>内容创作</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-sub" data-collapse-panel="create">
+            <a class="nav-item sub" href="./ai_create.html"><span>AI创作</span><small>AI</small></a>
+            <a class="nav-item sub" href="./dealer_create.html"><span>经销商内容创作</span><small>Dealer</small></a>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <a class="nav-parent" href="./content_center.html"><span>素材中心</span></a>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-parent open" type="button" data-collapse="ops" aria-expanded="true">
+            <span>运营中心</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-sub" data-collapse-panel="ops">
+            <a class="nav-item sub" href="./analytics_accounts.html"><span>经销商账号分析</span><small>Accounts</small></a>
+            <a class="nav-item sub" href="./analytics_key_metrics.html"><span>关键数据分析</span><small>Key</small></a>
+            <a class="nav-item sub" href="./task_data_analysis.html"><span>任务数据分析</span><small>Tasks</small></a>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-parent open" type="button" data-collapse="admin" aria-expanded="true">
+            <span>管理中心</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-sub" data-collapse-panel="admin">
+            <a class="nav-item sub" href="./admin_accounts.html"><span>账号管理</span><small>RBAC</small></a>
+            <a class="nav-item sub" href="./admin_audit_rules.html"><span>审核管理</span><small>Rules</small></a>
+            <a class="nav-item sub" href="./admin_llm_models.html"><span>大模型管理</span><small>LLM</small></a>
+          </div>
+        </div>
+       </aside>
+ 
+       <main class="content" aria-label="主内容">
+         <div class="page-head">
+           <div>
+            <h1 class="page-title">任务中心</h1>
+             <p class="page-sub">统一管理抖音短视频/直播任务，并支持品牌下发转发任务与自有拍摄任务模板。包含统计、筛选、状态流转与闭环操作。</p>
+           </div>
+           <div class="hstack">
+             <button class="btn primary" data-open="#createTask">新建任务</button>
+             <button class="btn" data-action="export" data-export-name="tasks">导出任务</button>
+           </div>
+         </div>
+ 
+         <section class="grid cols-3" aria-label="任务统计">
+           <div class="kpi">
+             <div class="label">进行中任务</div>
+             <div class="value">18</div>
+             <div class="badge"><span class="dot warn"></span>重点跟进</div>
+           </div>
+           <div class="kpi">
+             <div class="label">已完成任务</div>
+             <div class="value">76</div>
+             <div class="badge"><span class="dot ok"></span>已验收</div>
+           </div>
+           <div class="kpi">
+             <div class="label">待开始任务</div>
+             <div class="value">9</div>
+             <div class="badge"><span class="dot"></span>排期中</div>
+           </div>
+         </section>
+ 
+         <section class="card pad" style="margin-top:12px">
+           <div class="toolbar">
+             <div class="filters">
+               <label class="field">关键字 <input type="text" placeholder="任务名称/负责人/门店" /></label>
+               <label class="field">组织 <input type="text" placeholder="品牌/终端商/门店" /></label>
+               <label class="field">时间范围 <input type="date" /> <span class="muted">至</span> <input type="date" /></label>
+               <label class="field">状态
+                 <select>
+                   <option>全部</option>
+                   <option>待开始</option>
+                   <option>进行中</option>
+                   <option>已结束</option>
+                   <option>已完成</option>
+                   <option>已归档</option>
+                 </select>
+               </label>
+             </div>
+             <div class="hstack">
+               <button class="btn" data-toast="已应用筛选（原型）">筛选</button>
+               <button class="btn" data-toast="已重置筛选（原型）">重置</button>
+             </div>
+           </div>
+ 
+           <div class="tabs" data-tabs="taskTab" aria-label="任务类型标签页">
+             <button class="tab" type="button" data-tab="dyVideo">抖音短视频任务</button>
+             <button class="tab" type="button" data-tab="dyLive">抖音直播任务</button>
+             <button class="tab" type="button" data-tab="forward">转发任务</button>
+             <button class="tab" type="button" data-tab="selfShoot">自有拍摄任务</button>
+           </div>
+ 
+           <section style="margin-top:12px" data-tab-panel="taskTab" data-tab-name="dyVideo">
+             <table class="table" aria-label="抖音短视频任务列表">
+               <thead>
+                 <tr>
+                   <th style="width:24%">任务名称</th>
+                   <th style="width:12%">状态</th>
+                   <th style="width:12%">负责人</th>
+                   <th style="width:18%">计划发布时间</th>
+                   <th style="width:18%">关联素材</th>
+                   <th style="width:16%">操作</th>
+                 </tr>
+               </thead>
+               <tbody>
+                 <tr>
+                   <td>春季上新短视频投放</td>
+                   <td><span class="badge"><span class="dot warn"></span>进行中</span></td>
+                   <td>李四</td>
+                   <td>2026-05-01</td>
+                   <td><a class="btn" href="./content_center.html">素材#A-0428-001</a></td>
+                   <td class="hstack">
+                     <button class="btn" data-open="#taskDetail">详情</button>
+                     <button class="btn" data-toast="已复制任务（原型）">复制</button>
+                   </td>
+                 </tr>
+                 <tr>
+                   <td>门店探店口播合集</td>
+                   <td><span class="badge"><span class="dot"></span>待开始</span></td>
+                   <td>王五</td>
+                   <td>2026-05-06</td>
+                   <td class="muted">未关联</td>
+                   <td class="hstack">
+                     <button class="btn" data-open="#taskDetail">详情</button>
+                     <button class="btn danger" data-open="#confirmDelete">删除</button>
+                   </td>
+                 </tr>
+               </tbody>
+             </table>
+           </section>
+ 
+           <section style="margin-top:12px" data-tab-panel="taskTab" data-tab-name="dyLive" hidden>
+             <table class="table" aria-label="抖音直播任务列表">
+               <thead>
+                 <tr>
+                   <th style="width:24%">任务名称</th>
+                   <th style="width:12%">状态</th>
+                   <th style="width:12%">主播/负责人</th>
+                   <th style="width:18%">排期</th>
+                   <th style="width:18%">直播脚本</th>
+                   <th style="width:16%">操作</th>
+                 </tr>
+               </thead>
+               <tbody>
+                 <tr>
+                   <td>门店直播带货排期</td>
+                   <td><span class="badge"><span class="dot"></span>待开始</span></td>
+                   <td>赵六</td>
+                   <td>2026-05-06 19:00</td>
+                  <td><a class="btn" href="./ai_create.html">生成脚本</a></td>
+                   <td class="hstack">
+                     <button class="btn" data-open="#taskDetail">详情</button>
+                     <button class="btn" data-toast="已发送开播提醒（原型）">提醒</button>
+                   </td>
+                 </tr>
+                 <tr>
+                   <td>新品发布会直播预热</td>
+                   <td><span class="badge"><span class="dot warn"></span>进行中</span></td>
+                   <td>钱七</td>
+                   <td>2026-04-30 20:00</td>
+                   <td><a class="btn" href="./content_center.html">素材#S-0420-008</a></td>
+                   <td class="hstack">
+                     <button class="btn" data-open="#taskDetail">详情</button>
+                     <button class="btn" data-toast="已更新直播复盘（原型）">复盘</button>
+                   </td>
+                 </tr>
+               </tbody>
+             </table>
+           </section>
+ 
+           <section style="margin-top:12px" data-tab-panel="taskTab" data-tab-name="forward" hidden>
+             <div class="note">
+               转发任务：品牌方下发任务至终端商/门店账号，终端商在规定时间内完成转发发布，并回填发布链接与数据。
+             </div>
+             <table class="table" aria-label="转发任务列表" style="margin-top:12px">
+               <thead>
+                 <tr>
+                   <th style="width:24%">任务名称</th>
+                   <th style="width:14%">下发方</th>
+                   <th style="width:14%">承接方</th>
+                   <th style="width:14%">状态</th>
+                   <th style="width:18%">截止时间</th>
+                   <th style="width:16%">操作</th>
+                 </tr>
+               </thead>
+               <tbody>
+                 <tr>
+                   <td>品牌素材二次剪辑转发</td>
+                   <td>品牌方A</td>
+                   <td>终端商B</td>
+                   <td><span class="badge"><span class="dot ok"></span>已完成</span></td>
+                   <td>2026-04-20</td>
+                   <td class="hstack">
+                     <button class="btn" data-open="#forwardDetail">详情</button>
+                     <button class="btn" data-action="export" data-export-name="forward_report">导出</button>
+                   </td>
+                 </tr>
+               </tbody>
+             </table>
+           </section>
+ 
+           <section style="margin-top:12px" data-tab-panel="taskTab" data-tab-name="selfShoot" hidden>
+             <div class="note">
+               自有拍摄任务：品牌下发任务模板（脚本/镜头/物料/禁用词），终端商按模板拍摄并提交素材，品牌方审核后进入投放与数据复盘。
+             </div>
+             <table class="table" aria-label="自有拍摄任务列表" style="margin-top:12px">
+               <thead>
+                 <tr>
+                   <th style="width:24%">任务名称</th>
+                   <th style="width:18%">任务模板</th>
+                   <th style="width:14%">状态</th>
+                   <th style="width:16%">提交素材</th>
+                   <th style="width:14%">审核结果</th>
+                   <th style="width:14%">操作</th>
+                 </tr>
+               </thead>
+               <tbody>
+                 <tr>
+                   <td>门店探店视频（模板版）</td>
+                   <td>模板#TMP-1009</td>
+                   <td><span class="badge"><span class="dot warn"></span>进行中</span></td>
+                   <td><a class="btn" href="./content_center.html">查看</a></td>
+                   <td><span class="badge"><span class="dot"></span>待审核</span></td>
+                   <td class="hstack">
+                     <button class="btn" data-open="#selfShootDetail">详情</button>
+                     <button class="btn" data-toast="已下发提醒（原型）">提醒</button>
+                   </td>
+                 </tr>
+               </tbody>
+             </table>
+           </section>
+         </section>
+ 
+         <section class="card pad" style="margin-top:12px">
+           <strong>状态流转建议（闭环）</strong>
+           <div class="note" style="margin-top:10px">
+             任务状态建议：待开始 → 进行中 → 已结束（自然到期/停投）→ 已完成（验收通过）→ 已归档。删除仅允许“待开始/草稿”且需二次确认；其余走归档并保留审计日志。
+           </div>
+         </section>
+       </main>
+     </div>
+   </div>
+ 
+   <dialog class="modal" id="taskDetail" aria-label="任务详情">
+     <div class="modal-head">
+       <div class="modal-title">任务详情</div>
+       <button class="btn ghost" data-close>关闭</button>
+     </div>
+     <form class="modal-body vstack" data-toast="已保存任务（原型）">
+       <div class="hstack">
+         <label class="field">任务名称 <input type="text" value="春季上新短视频投放" /></label>
+         <label class="field">类型
+           <select>
+             <option selected>抖音短视频</option>
+             <option>抖音直播</option>
+             <option>转发任务</option>
+             <option>自有拍摄任务</option>
+           </select>
+         </label>
+       </div>
+       <div class="hstack">
+         <label class="field">状态
+           <select>
+             <option>待开始</option>
+             <option selected>进行中</option>
+             <option>已结束</option>
+             <option>已完成</option>
+             <option>已归档</option>
+           </select>
+         </label>
+         <label class="field">负责人 <input type="text" value="李四" /></label>
+         <label class="field">开始日期 <input type="date" value="2026-04-25" /></label>
+         <label class="field">截止日期 <input type="date" value="2026-05-02" /></label>
+       </div>
+       <label class="field" style="align-items:flex-start">任务说明
+         <textarea>目标：提升到店线索；要求：15s竖屏口播+场景；验收：素材合规+品牌露出+链接回填。</textarea>
+       </label>
+       <div class="hstack">
+         <label class="field">关联素材
+           <select>
+             <option selected>素材#A-0428-001</option>
+             <option>素材#A-0427-003</option>
+           </select>
+         </label>
+         <label class="field">发布链接 <input type="text" placeholder="https://..." /></label>
+       </div>
+       <div class="modal-foot">
+         <button class="btn danger" type="button" data-open="#confirmDelete">删除</button>
+         <button class="btn" type="button" data-close>取消</button>
+         <button class="btn primary" type="submit">保存</button>
+       </div>
+     </form>
+   </dialog>
+ 
+   <dialog class="modal" id="forwardDetail" aria-label="转发任务详情">
+     <div class="modal-head">
+       <div class="modal-title">转发任务详情</div>
+       <button class="btn ghost" data-close>关闭</button>
+     </div>
+     <div class="modal-body vstack">
+       <div class="note">该详情用于品牌方查看终端商执行情况：转发发布是否完成、发布链接回填、基础数据回填或拉取。</div>
+       <table class="table" aria-label="执行明细">
+         <thead>
+           <tr>
+             <th>承接方</th>
+             <th>账号</th>
+             <th>状态</th>
+             <th>发布链接</th>
+             <th>操作</th>
+           </tr>
+         </thead>
+         <tbody>
+           <tr>
+             <td>终端商B</td>
+             <td>抖音@门店001</td>
+             <td><span class="badge"><span class="dot ok"></span>已完成</span></td>
+             <td class="muted">已回填</td>
+             <td class="hstack">
+               <button class="btn" data-toast="已打开链接（原型）">打开</button>
+               <button class="btn" data-toast="已拉取数据（原型）">拉取数据</button>
+             </td>
+           </tr>
+         </tbody>
+       </table>
+     </div>
+   </dialog>
+ 
+   <dialog class="modal" id="selfShootDetail" aria-label="自有拍摄任务详情">
+     <div class="modal-head">
+       <div class="modal-title">自有拍摄任务详情</div>
+       <button class="btn ghost" data-close>关闭</button>
+     </div>
+     <div class="modal-body vstack">
+       <div class="hstack">
+         <span class="badge"><span class="dot warn"></span>进行中</span>
+         <span class="badge"><span class="dot"></span>待审核</span>
+         <span class="badge">模板#TMP-1009</span>
+       </div>
+       <div class="note">
+         模板要点：镜头清单、禁用词、品牌露出规范、背景音乐限制、口播话术。终端商按模板提交素材后，品牌方在内容中心完成审核。
+       </div>
+       <div class="hstack">
+         <a class="btn primary" href="./content_center.html">去内容中心审核</a>
+         <button class="btn" data-toast="已下发模板（原型）">下发模板</button>
+       </div>
+     </div>
+   </dialog>
+ 
+   <dialog class="modal" id="confirmDelete" aria-label="删除确认">
+     <div class="modal-head">
+       <div class="modal-title">确认删除</div>
+       <button class="btn ghost" data-close>关闭</button>
+     </div>
+     <div class="modal-body vstack">
+       <div class="note">删除后不可恢复。若任务已产生投放数据或已关联素材，建议改为归档并保留审计记录。</div>
+       <div class="modal-foot">
+         <button class="btn" type="button" data-close>取消</button>
+         <button class="btn danger" type="button" data-toast="已删除（原型）" data-close>删除</button>
+       </div>
+     </div>
+   </dialog>
+ 
+   <dialog class="modal" id="createTask" aria-label="新建任务">
+     <div class="modal-head">
+       <div class="modal-title">新建任务</div>
+       <button class="btn ghost" data-close>关闭</button>
+     </div>
+     <form class="modal-body vstack" data-toast="已创建任务（原型）">
+       <div class="hstack">
+         <label class="field">任务名称 <input type="text" required placeholder="例如：五一门店直播引流" /></label>
+         <label class="field">类型
+           <select required>
+             <option>抖音短视频</option>
+             <option>抖音直播</option>
+             <option>转发任务</option>
+             <option>自有拍摄任务</option>
+           </select>
+         </label>
+       </div>
+       <div class="hstack">
+         <label class="field">开始日期 <input type="date" required /></label>
+         <label class="field">截止日期 <input type="date" required /></label>
+         <label class="field">负责人 <input type="text" placeholder="选择或输入" /></label>
+       </div>
+       <label class="field" style="align-items:flex-start">任务说明
+         <textarea placeholder="目标/范围/验收标准/素材要求"></textarea>
+       </label>
+       <div class="modal-foot">
+         <button class="btn" type="button" data-close>取消</button>
+         <button class="btn primary" type="submit">创建</button>
+       </div>
+     </form>
+   </dialog>
+ 
+   <script src="./assets/app.js"></script>
+ </body>
+ </html>

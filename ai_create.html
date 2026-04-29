@@ -1,0 +1,317 @@
+ <!doctype html>
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>内容创作 - AI创作</title>
+   <link rel="stylesheet" href="./assets/app.css" />
+ </head>
+ <body>
+   <div class="shell">
+     <header class="topbar">
+       <a class="brand" href="./index.html">
+         <span class="brand-badge" aria-hidden="true"></span>
+         <span>营销内容与数据管理系统</span>
+       </a>
+       <div class="top-actions">
+         <span class="chip">模块：内容创作</span>
+         <span class="chip">页面：AI创作</span>
+       </div>
+     </header>
+ 
+     <div class="layout">
+       <aside class="sidebar" aria-label="侧边栏导航">
+         <div class="nav-group">
+          <a class="nav-parent" href="./tasks_calendar.html"><span>营销日历</span></a>
+         </div>
+ 
+         <div class="nav-group">
+          <a class="nav-parent" href="./tasks_manage.html"><span>任务中心</span></a>
+         </div>
+ 
+         <div class="nav-group">
+           <button class="nav-parent open" type="button" data-collapse="create" aria-expanded="true">
+             <span>内容创作</span>
+             <span class="nav-caret" aria-hidden="true">▾</span>
+           </button>
+           <div class="nav-sub" data-collapse-panel="create">
+             <a class="nav-item sub" href="./ai_create.html"><span>AI创作</span><small>AI</small></a>
+             <a class="nav-item sub" href="./dealer_create.html"><span>经销商内容创作</span><small>Dealer</small></a>
+           </div>
+         </div>
+ 
+         <div class="nav-group">
+          <a class="nav-parent" href="./content_center.html"><span>素材中心</span></a>
+         </div>
+ 
+         <div class="nav-group">
+           <button class="nav-parent open" type="button" data-collapse="ops" aria-expanded="true">
+             <span>运营中心</span>
+             <span class="nav-caret" aria-hidden="true">▾</span>
+           </button>
+           <div class="nav-sub" data-collapse-panel="ops">
+             <a class="nav-item sub" href="./analytics_accounts.html"><span>经销商账号分析</span><small>Accounts</small></a>
+             <a class="nav-item sub" href="./analytics_key_metrics.html"><span>关键数据分析</span><small>Key</small></a>
+             <a class="nav-item sub" href="./task_data_analysis.html"><span>任务数据分析</span><small>Tasks</small></a>
+           </div>
+         </div>
+ 
+         <div class="nav-group">
+           <button class="nav-parent open" type="button" data-collapse="admin" aria-expanded="true">
+             <span>管理中心</span>
+             <span class="nav-caret" aria-hidden="true">▾</span>
+           </button>
+           <div class="nav-sub" data-collapse-panel="admin">
+             <a class="nav-item sub" href="./admin_accounts.html"><span>账号管理</span><small>RBAC</small></a>
+             <a class="nav-item sub" href="./admin_audit_rules.html"><span>审核管理</span><small>Rules</small></a>
+             <a class="nav-item sub" href="./admin_llm_models.html"><span>大模型管理</span><small>LLM</small></a>
+           </div>
+         </div>
+       </aside>
+ 
+       <main class="content" aria-label="主内容">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">AI创作</h1>
+            <p class="page-sub">通用AI对话入口：默认AI生文；AI生图/AI生视频将跳转到对应生成页面。</p>
+          </div>
+        </div>
+
+        <section class="card ai-workspace" aria-label="AI创作工作区">
+          <aside class="ai-left" aria-label="对话列表">
+            <div class="ai-actions">
+              <button class="btn primary" type="button" id="newChatBtn">新对话</button>
+              <button class="btn" type="button" id="modeTextBtn">AI生文</button>
+              <a class="btn" href="./content_image.html" id="modeImageBtn">AI生图</a>
+              <a class="btn" href="./content_video.html" id="modeVideoBtn">AI生视频</a>
+            </div>
+
+            <div class="hstack" style="justify-content:space-between;margin-top:2px">
+              <strong>对话记录</strong>
+              <span class="badge"><span class="dot"></span>本地</span>
+            </div>
+
+            <div class="ai-history" id="threadList" role="listbox" aria-label="对话记录列表">
+              <button class="ai-thread active" type="button" data-thread="t1" data-type="text" role="option" aria-selected="true">
+                <span class="ai-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+                </span>
+                <span class="ai-thread-main">
+                  <span class="ai-thread-title">试驾招募话术（抖音）</span>
+                  <span class="ai-thread-sub"><span class="ai-pill text">生文</span><span>3轮对话</span></span>
+                </span>
+              </button>
+
+              <button class="ai-thread" type="button" data-thread="t2" data-type="image" role="option" aria-selected="false">
+                <span class="ai-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Z"/><path d="M8 14l2-2 4 4 2-2 2 2"/><path d="M9 10h.01"/></svg>
+                </span>
+                <span class="ai-thread-main">
+                  <span class="ai-thread-title">新车上市海报（参考图）</span>
+                  <span class="ai-thread-sub"><span class="ai-pill image">生图</span><span>已生成1张</span></span>
+                </span>
+              </button>
+
+              <button class="ai-thread" type="button" data-thread="t3" data-type="video" role="option" aria-selected="false">
+                <span class="ai-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Z"/><path d="M16 10l4-2v8l-4-2v-4Z"/><path d="M9 9l5 3-5 3V9Z"/></svg>
+                </span>
+                <span class="ai-thread-main">
+                  <span class="ai-thread-title">门店直播看车预告</span>
+                  <span class="ai-thread-sub"><span class="ai-pill video">生视频</span><span>脚本已确认</span></span>
+                </span>
+              </button>
+            </div>
+          </aside>
+
+          <section class="ai-main" aria-label="对话内容">
+            <div class="ai-main-head">
+              <div class="ai-main-title" id="threadTitle">试驾招募话术（抖音）</div>
+              <div class="hstack">
+                <span class="badge"><span class="dot ok"></span>在线</span>
+                <button class="btn" type="button" id="clearBtn">清空当前对话</button>
+              </div>
+            </div>
+
+            <div class="ai-messages" id="messages" aria-label="消息列表">
+              <div class="msg-row">
+                <div>
+                  <div class="msg-bubble">我可以帮你生成适合终端门店的汽车营销话术。请告诉我：车型、活动主题（试驾/上市/置换）、门店城市、目标人群与合规限制（价格/政策/性能表述等）。</div>
+                  <div class="msg-meta">AI</div>
+                </div>
+              </div>
+              <div class="msg-row me">
+                <div>
+                  <div class="msg-bubble">车型：启源系列；活动：周末试驾招募；门店：上海浦东；目标：城市通勤家庭；语气：简洁、可靠、有行动号召。</div>
+                  <div class="msg-meta">我</div>
+                </div>
+              </div>
+              <div class="msg-row">
+                <div>
+                  <div class="msg-bubble">收到。我先给你3条不同风格的短话术（场景通勤/家庭出行/科技体验），每条含开场钩子+试驾预约动作+结尾引导。你更偏向“通勤场景”还是“科技体验”？</div>
+                  <div class="msg-meta">AI</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ai-compose" aria-label="输入区">
+              <div class="ai-compose-row">
+                <div class="ai-inputbox">
+                  <textarea id="prompt" placeholder="输入你的问题或需求，例如：生成一段15秒试驾招募口播脚本，包含卖点与到店预约引导"></textarea>
+                </div>
+                <button class="btn primary" type="button" id="sendBtn">发送</button>
+              </div>
+              <div class="ai-modes">
+                <div class="seg" aria-label="模式选择">
+                  <button type="button" class="active" data-ai-mode="text">AI生文</button>
+                  <button type="button" data-ai-mode="image" data-ai-nav="./content_image.html">AI生图</button>
+                  <button type="button" data-ai-mode="video" data-ai-nav="./content_video.html">AI生视频</button>
+                </div>
+                <div class="ai-hint">生图/生视频将跳转到对应生成页</div>
+              </div>
+            </div>
+          </section>
+        </section>
+       </main>
+     </div>
+   </div>
+   <script src="./assets/app.js"></script>
+  <script>
+    (function () {
+      const threads = {
+        t1: {
+          title: "试驾招募话术（抖音）",
+          type: "text",
+          messages: [
+            { role: "ai", text: "我可以帮你生成适合终端门店的汽车营销话术。请告诉我：车型、活动主题（试驾/上市/置换）、门店城市、目标人群与合规限制（价格/政策/性能表述等）。" },
+            { role: "me", text: "车型：启源系列；活动：周末试驾招募；门店：上海浦东；目标：城市通勤家庭；语气：简洁、可靠、有行动号召。" },
+            { role: "ai", text: "收到。我先给你3条不同风格的短话术（场景通勤/家庭出行/科技体验），每条含开场钩子+试驾预约动作+结尾引导。你更偏向“通勤场景”还是“科技体验”？" }
+          ]
+        },
+        t2: { title: "新车上市海报（参考图）", type: "image", messages: [] },
+        t3: { title: "门店直播看车预告", type: "video", messages: [] }
+      };
+
+      const threadList = document.getElementById("threadList");
+      const threadTitle = document.getElementById("threadTitle");
+      const messagesEl = document.getElementById("messages");
+      const promptEl = document.getElementById("prompt");
+      const sendBtn = document.getElementById("sendBtn");
+      const newChatBtn = document.getElementById("newChatBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const modeTextBtn = document.getElementById("modeTextBtn");
+      const modeButtons = Array.from(document.querySelectorAll("[data-ai-mode]"));
+
+      let current = "t1";
+
+      function renderMessages() {
+        const t = threads[current];
+        threadTitle.textContent = t.title;
+        messagesEl.innerHTML = "";
+        t.messages.forEach((m) => {
+          const row = document.createElement("div");
+          row.className = "msg-row" + (m.role === "me" ? " me" : "");
+          const wrap = document.createElement("div");
+          const bubble = document.createElement("div");
+          bubble.className = "msg-bubble";
+          bubble.textContent = m.text;
+          const meta = document.createElement("div");
+          meta.className = "msg-meta";
+          meta.textContent = m.role === "me" ? "我" : "AI";
+          wrap.appendChild(bubble);
+          wrap.appendChild(meta);
+          row.appendChild(wrap);
+          messagesEl.appendChild(row);
+        });
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      function setActiveThread(id) {
+        current = id;
+        Array.from(threadList.querySelectorAll(".ai-thread")).forEach((b) => {
+          const active = b.getAttribute("data-thread") === id;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderMessages();
+        const t = threads[current];
+        if (t.type === "image") location.href = "./content_image.html";
+        if (t.type === "video") location.href = "./content_video.html";
+      }
+
+      threadList.addEventListener("click", (e) => {
+        const btn = e.target.closest(".ai-thread");
+        if (!btn) return;
+        const id = btn.getAttribute("data-thread");
+        if (id) setActiveThread(id);
+      });
+
+      function send() {
+        const text = (promptEl.value || "").trim();
+        if (!text) return;
+        threads[current].messages.push({ role: "me", text });
+        threads[current].messages.push({
+          role: "ai",
+          text: "已收到。为了更精准生成，请补充：平台（抖音/快手/小红书）、目标（试驾预约/到店/留资）、时长/字数，以及是否可提及价格/政策（需以门店最新口径为准）。"
+        });
+        promptEl.value = "";
+        renderMessages();
+      }
+
+      sendBtn.addEventListener("click", send);
+      promptEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          send();
+        }
+      });
+
+      newChatBtn.addEventListener("click", () => {
+        const id = "t" + Math.floor(Date.now() / 1000);
+        threads[id] = { title: "新对话", type: "text", messages: [{ role: "ai", text: "你好，我是你的AI助手。请直接描述你要生成的内容。" }] };
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "ai-thread";
+        item.setAttribute("data-thread", id);
+        item.setAttribute("data-type", "text");
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", "false");
+        item.innerHTML = `
+          <span class="ai-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+          </span>
+          <span class="ai-thread-main">
+            <span class="ai-thread-title">新对话</span>
+            <span class="ai-thread-sub"><span class="ai-pill text">生文</span><span>1轮对话</span></span>
+          </span>
+        `;
+        threadList.prepend(item);
+        setActiveThread(id);
+      });
+
+      clearBtn.addEventListener("click", () => {
+        threads[current].messages = [];
+        renderMessages();
+      });
+
+      modeTextBtn.addEventListener("click", () => {
+        modeButtons.forEach((b) => b.classList.toggle("active", b.getAttribute("data-ai-mode") === "text"));
+        promptEl.focus();
+      });
+
+      modeButtons.forEach((b) => {
+        b.addEventListener("click", () => {
+          const mode = b.getAttribute("data-ai-mode");
+          modeButtons.forEach((x) => x.classList.toggle("active", x === b));
+          if (mode === "image" || mode === "video") {
+            const nav = b.getAttribute("data-ai-nav");
+            if (nav) location.href = nav;
+          }
+        });
+      });
+
+      renderMessages();
+    })();
+  </script>
+ </body>
+ </html>

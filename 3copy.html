@@ -1,0 +1,322 @@
+ <!doctype html>
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>内容创作 - 文案生成（旧）</title>
+   <link rel="stylesheet" href="./assets/app.css" />
+ </head>
+ <body>
+   <div class="shell">
+     <header class="topbar">
+       <a class="brand" href="./index.html">
+         <span class="brand-badge" aria-hidden="true"></span>
+         <span>营销内容与数据管理系统</span>
+       </a>
+       <div class="top-actions">
+        <span class="chip">模块：内容创作</span>
+        <span class="chip">页面：文案生成（旧）</span>
+        <a class="btn" href="./content_center.html">进入素材中心</a>
+       </div>
+     </header>
+ 
+     <div class="layout">
+       <aside class="sidebar" aria-label="侧边栏导航">
+        <div class="nav-group">
+          <a class="nav-parent" href="./tasks_calendar.html"><span>营销日历</span></a>
+        </div>
+
+        <div class="nav-group">
+          <a class="nav-parent" href="./tasks_manage.html"><span>任务中心</span></a>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-parent open" type="button" data-collapse="create" aria-expanded="true">
+            <span>内容创作</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-sub" data-collapse-panel="create">
+            <a class="nav-item sub" href="./ai_create.html"><span>AI创作</span><small>AI</small></a>
+            <a class="nav-item sub" href="./dealer_create.html"><span>经销商内容创作</span><small>Dealer</small></a>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <a class="nav-parent" href="./content_center.html"><span>素材中心</span></a>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-parent open" type="button" data-collapse="ops" aria-expanded="true">
+            <span>运营中心</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-sub" data-collapse-panel="ops">
+            <a class="nav-item sub" href="./analytics_accounts.html"><span>经销商账号分析</span><small>Accounts</small></a>
+            <a class="nav-item sub" href="./analytics_key_metrics.html"><span>关键数据分析</span><small>Key</small></a>
+            <a class="nav-item sub" href="./task_data_analysis.html"><span>任务数据分析</span><small>Tasks</small></a>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-parent open" type="button" data-collapse="admin" aria-expanded="true">
+            <span>管理中心</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-sub" data-collapse-panel="admin">
+            <a class="nav-item sub" href="./admin_accounts.html"><span>账号管理</span><small>RBAC</small></a>
+            <a class="nav-item sub" href="./admin_audit_rules.html"><span>审核管理</span><small>Rules</small></a>
+            <a class="nav-item sub" href="./admin_llm_models.html"><span>大模型管理</span><small>LLM</small></a>
+          </div>
+        </div>
+       </aside>
+ 
+       <main class="content" aria-label="主内容">
+         <div class="page-head">
+           <div>
+             <h1 class="page-title">文案生成</h1>
+             <p class="page-sub">输入提示词生成文案输出，支持关联任务、保存到内容中心、二次编辑与合规校验（VISI/法律法规规则）。</p>
+           </div>
+           <div class="hstack">
+             <button class="btn" data-open="#ruleHint">合规说明</button>
+             <button class="btn primary" data-open="#saveToCenter">保存到内容中心</button>
+           </div>
+         </div>
+ 
+         <section class="card pad">
+           <div class="tabs" data-tabs="copyTab" aria-label="文案类型标签页">
+             <button class="tab" type="button" data-tab="short">短视频文案</button>
+             <button class="tab" type="button" data-tab="live">直播脚本</button>
+             <button class="tab" type="button" data-tab="title">标题/话题</button>
+             <button class="tab" type="button" data-tab="comment">评论引导</button>
+           </div>
+ 
+           <div class="split" style="margin-top:12px">
+             <div class="card pad">
+               <form class="vstack" data-toast="已提交生成（原型）">
+                 <div class="hstack">
+                   <label class="field">平台
+                     <select>
+                       <option>抖音</option>
+                       <option>快手</option>
+                       <option>视频号</option>
+                       <option>小红书</option>
+                     </select>
+                   </label>
+                   <label class="field">语气
+                     <select>
+                       <option>种草</option>
+                       <option>口播</option>
+                       <option>直播间</option>
+                       <option>品牌官方</option>
+                     </select>
+                   </label>
+                   <label class="field">关联任务
+                     <select>
+                       <option>不关联</option>
+                       <option>春季上新短视频投放</option>
+                       <option>门店直播带货排期</option>
+                     </select>
+                   </label>
+                 </div>
+ 
+                 <section data-tab-panel="copyTab" data-tab-name="short" class="vstack">
+                   <label class="field" style="align-items:flex-start">提示词
+                     <textarea placeholder="输入：品牌/车型或产品信息、卖点、目标人群、场景、时长、禁用词、CTA等"></textarea>
+                   </label>
+                   <div class="hstack">
+                     <label class="field">字数
+                       <select>
+                         <option>100-150</option>
+                         <option>150-220</option>
+                         <option>220-320</option>
+                       </select>
+                     </label>
+                     <label class="field">结构
+                       <select>
+                         <option>开场痛点-卖点-CTA</option>
+                         <option>问题-对比-结论</option>
+                         <option>故事化</option>
+                       </select>
+                     </label>
+                   </div>
+                 </section>
+ 
+                 <section data-tab-panel="copyTab" data-tab-name="live" class="vstack" hidden>
+                   <label class="field" style="align-items:flex-start">提示词
+                     <textarea placeholder="输入：直播主题、产品清单、福利节奏、互动玩法、禁用词、预计时长等"></textarea>
+                   </label>
+                   <div class="hstack">
+                     <label class="field">直播时长
+                       <select>
+                         <option>30分钟</option>
+                         <option>60分钟</option>
+                         <option>90分钟</option>
+                       </select>
+                     </label>
+                     <label class="field">节奏
+                       <select>
+                         <option>开场-爆品-福利-收尾</option>
+                         <option>多轮循环</option>
+                       </select>
+                     </label>
+                   </div>
+                 </section>
+ 
+                 <section data-tab-panel="copyTab" data-tab-name="title" class="vstack" hidden>
+                   <label class="field" style="align-items:flex-start">提示词
+                     <textarea placeholder="输入：产品卖点、受众、场景、风格（例如：理性/夸张/反差）"></textarea>
+                   </label>
+                   <label class="field">输出条数
+                     <select>
+                       <option>10条</option>
+                       <option>20条</option>
+                       <option>30条</option>
+                     </select>
+                   </label>
+                 </section>
+ 
+                 <section data-tab-panel="copyTab" data-tab-name="comment" class="vstack" hidden>
+                   <label class="field" style="align-items:flex-start">提示词
+                     <textarea placeholder="输入：引导目标（私信/到店/留资）、互动方式、合规要求"></textarea>
+                   </label>
+                   <label class="field">输出风格
+                     <select>
+                       <option>高互动</option>
+                       <option>轻量问答</option>
+                       <option>氛围组</option>
+                     </select>
+                   </label>
+                 </section>
+ 
+                 <div class="hstack" style="justify-content:flex-end">
+                   <button class="btn" type="button" data-toast="已清空（原型）">清空</button>
+                   <button class="btn primary" type="submit">生成</button>
+                 </div>
+               </form>
+             </div>
+ 
+             <div class="card pad">
+               <div class="toolbar">
+                 <div class="hstack">
+                   <strong>生成结果</strong>
+                   <span class="badge"><span class="dot"></span>待校验</span>
+                 </div>
+                 <div class="hstack">
+                   <button class="btn" data-toast="已执行合规校验（原型）">合规校验</button>
+                   <button class="btn" data-toast="已复制到剪贴板（原型）">复制</button>
+                 </div>
+               </div>
+               <label class="field" style="align-items:flex-start">可编辑输出
+                 <textarea>开场：你以为同级SUV都一个样？这台在城市通勤和周末出游之间，真的更懂你。
+ 
+ 卖点1：空间更灵活，后排/后备箱轻松装下露营装备。
+ 卖点2：智能辅助更省心，拥堵路段也能更从容。
+ 卖点3：油耗/续航更友好，日常成本更可控。
+ 
+ 结尾CTA：评论区告诉我你的用车场景，想看哪个点我帮你实测！</textarea>
+               </label>
+               <div class="note">
+                 合规闭环建议：生成后进入“待审核”状态；若触发规则，需展示命中条款、替换建议与一键改写；通过后方可保存为可投放版本。
+               </div>
+             </div>
+           </div>
+         </section>
+ 
+         <section class="card pad" style="margin-top:12px">
+           <div class="toolbar">
+             <strong>生成历史（最近）</strong>
+             <a class="btn ghost" href="./content_center.html">去内容中心查看全部</a>
+           </div>
+           <table class="table" aria-label="生成历史">
+             <thead>
+               <tr>
+                 <th>时间</th>
+                 <th>类型</th>
+                 <th>平台</th>
+                 <th>关联任务</th>
+                 <th>状态</th>
+                 <th>操作</th>
+               </tr>
+             </thead>
+             <tbody>
+               <tr>
+                 <td>2026-04-28 10:12</td>
+                 <td>短视频文案</td>
+                 <td>抖音</td>
+                 <td>春季上新短视频投放</td>
+                 <td><span class="badge"><span class="dot"></span>待审核</span></td>
+                 <td class="hstack">
+                   <button class="btn" data-open="#saveToCenter">保存</button>
+                   <a class="btn" href="./content_center.html">查看</a>
+                 </td>
+               </tr>
+               <tr>
+                 <td>2026-04-27 18:40</td>
+                 <td>直播脚本</td>
+                 <td>抖音</td>
+                 <td>门店直播带货排期</td>
+                 <td><span class="badge"><span class="dot ok"></span>已通过</span></td>
+                 <td class="hstack">
+                   <a class="btn" href="./content_center.html">查看</a>
+                   <button class="btn" data-toast="已复制（原型）">复制</button>
+                 </td>
+               </tr>
+             </tbody>
+           </table>
+         </section>
+       </main>
+     </div>
+   </div>
+ 
+   <dialog class="modal" id="saveToCenter" aria-label="保存到内容中心">
+     <div class="modal-head">
+       <div class="modal-title">保存到内容中心</div>
+       <button class="btn ghost" data-close>关闭</button>
+     </div>
+     <form class="modal-body vstack" data-toast="已保存到内容中心（原型）">
+       <div class="hstack">
+         <label class="field">素材类型
+           <select>
+             <option selected>文案</option>
+             <option>图片</option>
+             <option>视频</option>
+           </select>
+         </label>
+         <label class="field">标签 <input type="text" placeholder="例如：上新/口播/门店" /></label>
+         <label class="field">关联任务
+           <select>
+             <option>不关联</option>
+             <option selected>春季上新短视频投放</option>
+             <option>门店直播带货排期</option>
+           </select>
+         </label>
+       </div>
+       <label class="field" style="align-items:flex-start">备注
+         <textarea placeholder="用于审核与复用：版本说明、适用平台、禁用词等"></textarea>
+       </label>
+       <div class="modal-foot">
+         <button class="btn" type="button" data-close>取消</button>
+         <button class="btn primary" type="submit">保存</button>
+       </div>
+     </form>
+   </dialog>
+ 
+   <dialog class="modal" id="ruleHint" aria-label="合规说明">
+     <div class="modal-head">
+       <div class="modal-title">合规说明</div>
+       <button class="btn ghost" data-close>关闭</button>
+     </div>
+     <div class="modal-body vstack">
+       <div class="note">
+         文案合规来源：VISI规则与法律法规规则。规则可在后台导入与更新。生成与编辑环节均可触发校验，输出命中条款、风险级别与替换建议；通过后进入可投放状态。
+       </div>
+       <div class="modal-foot">
+         <a class="btn" href="./admin_audit_rules.html">去审核管理</a>
+         <button class="btn" type="button" data-close>知道了</button>
+       </div>
+     </div>
+   </dialog>
+ 
+   <script src="./assets/app.js"></script>
+ </body>
+ </html>

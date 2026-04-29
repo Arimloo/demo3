@@ -1,0 +1,217 @@
+ <!doctype html>
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>经销商内容创作</title>
+   <link rel="stylesheet" href="./assets/app.css" />
+ </head>
+ <body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./dealer_create.html">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>营销内容与数据管理系统</span>
+      </a>
+      <div class="top-actions">
+        <span class="chip">页面已迁移</span>
+      </div>
+    </header>
+
+    <main class="content" aria-label="主内容">
+      <div class="card pad">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">正在进入经销商内容创作…</h1>
+            <p class="page-sub">若未自动跳转，请点击下方按钮。</p>
+          </div>
+          <div class="hstack">
+            <a class="btn primary" href="./dealer_create.html">进入经销商内容创作</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    setTimeout(() => location.replace("./dealer_create.html"), 50);
+  </script>
+ 
+         <div class="tabs" data-tabs="createHubTab" aria-label="内容创作标签页">
+           <button class="tab" type="button" data-tab="hub">内容聚合</button>
+           <button class="tab" type="button" data-tab="ai">AI能力聚合</button>
+         </div>
+ 
+         <section class="card create-hub" style="margin-top:12px" data-tab-panel="createHubTab" data-tab-name="hub" aria-label="内容聚合">
+           <div class="create-hub-head">
+             <div class="hstack">
+               <button class="btn ghost active" type="button" data-toast="已切换全部内容（原型）">全部内容 <span class="muted">23</span></button>
+               <button class="btn ghost" type="button" data-toast="已切换AI生成内容（原型）">AI生成内容 <span class="muted">18</span></button>
+             </div>
+             <div class="hstack">
+               <div class="view-switch" aria-label="查看维度">
+                 <button type="button" class="active" data-toast="按内容查看（原型）">按内容查看</button>
+                 <button type="button" data-toast="按任务查看（原型）">按任务查看</button>
+               </div>
+             </div>
+           </div>
+ 
+           <div class="create-hub-body">
+             <aside class="folder-panel" aria-label="文件夹">
+               <div class="folder-title">文件夹</div>
+               <button class="folder-item active" type="button" data-toast="已切换全部（原型）">
+                 <span>全部</span><span class="muted">23</span>
+               </button>
+               <button class="folder-item" type="button" data-toast="已切换视频（原型）">
+                 <span>视频</span><span class="muted">11</span>
+               </button>
+               <button class="folder-item" type="button" data-toast="已切换图文（原型）">
+                 <span>图文</span><span class="muted">11</span>
+               </button>
+               <button class="folder-item" type="button" data-toast="已切换AI混剪成片（原型）">
+                 <span>AI混剪成片</span><span class="muted">0</span>
+               </button>
+               <button class="folder-item" type="button" data-toast="已切换AI合拍模板（原型）">
+                 <span>AI合拍模板</span><span class="muted">1</span>
+               </button>
+               <button class="folder-item" type="button" data-toast="已切换征集任务素材（原型）">
+                 <span>征集任务素材</span><span class="muted">0</span>
+               </button>
+             </aside>
+ 
+             <section class="hub-main" aria-label="内容列表">
+               <div class="hub-toolbar">
+                 <div class="hstack">
+                   <div class="seg" aria-label="内容类型">
+                     <button type="button" class="active" data-toast="已筛选全部（原型）">全部 <span class="muted">23</span></button>
+                     <button type="button" data-toast="已筛选视频（原型）">视频 <span class="muted">11</span></button>
+                     <button type="button" data-toast="已筛选图文（原型）">图文 <span class="muted">11</span></button>
+                   </div>
+                   <label class="field">是否通过审核
+                     <select>
+                       <option>全部</option>
+                       <option>已通过</option>
+                       <option>待审核</option>
+                       <option>未通过</option>
+                     </select>
+                   </label>
+                   <label class="field">排序
+                     <select>
+                       <option>按合规评分</option>
+                       <option>按时间</option>
+                     </select>
+                   </label>
+                 </div>
+                 <div class="hstack">
+                   <label class="field">关键字 <input type="text" placeholder="标题/标签/应用场景" /></label>
+                 </div>
+               </div>
+ 
+               <div class="tag-row" aria-label="标签筛选">
+                 <button class="tag-btn active" type="button" data-toast="已切换全部标签（原型）">全部</button>
+                 <button class="tag-btn" type="button" data-toast="已切换户外出行（原型）">户外出行</button>
+                 <button class="tag-btn" type="button" data-toast="已切换科学喂养（原型）">科学喂养</button>
+                 <button class="tag-btn" type="button" data-toast="已切换春季转奶（原型）">春季转奶</button>
+                 <button class="tag-btn" type="button" data-toast="已切换免疫力提升（原型）">免疫力提升</button>
+                 <button class="tag-btn" type="button" data-toast="已切换金领冠珍护（原型）">金领冠珍护</button>
+               </div>
+ 
+               <div class="asset-grid" aria-label="内容卡片列表">
+                 <article class="asset-card">
+                   <div class="thumb thumb-1">
+                     <div class="score-badge">合规评分：9.5</div>
+                   </div>
+                   <div class="asset-body">
+                     <div class="asset-title">珍护试饮活动 · 门店探店短视频</div>
+                     <div class="asset-meta">
+                       <span class="badge"><span class="dot ok"></span>已通过</span>
+                       <span class="badge"><span class="dot"></span>应用：探店</span>
+                     </div>
+                     <div class="asset-tags">#科学喂养 #春季转奶</div>
+                   </div>
+                 </article>
+ 
+                 <article class="asset-card">
+                   <div class="thumb thumb-2">
+                     <div class="score-badge">合规评分：9.4</div>
+                   </div>
+                   <div class="asset-body">
+                     <div class="asset-title">春季上新 · 海报KV（竖版）</div>
+                     <div class="asset-meta">
+                       <span class="badge"><span class="dot warn"></span>待审核</span>
+                       <span class="badge"><span class="dot"></span>应用：海报</span>
+                     </div>
+                     <div class="asset-tags">#金领冠珍护 #免疫力提升</div>
+                   </div>
+                 </article>
+ 
+                 <article class="asset-card">
+                   <div class="thumb thumb-3">
+                     <div class="score-badge">合规评分：9.1</div>
+                   </div>
+                   <div class="asset-body">
+                     <div class="asset-title">门店直播预告 · 15秒脚本</div>
+                     <div class="asset-meta">
+                       <span class="badge"><span class="dot danger"></span>未通过</span>
+                       <span class="badge"><span class="dot"></span>应用：直播</span>
+                     </div>
+                     <div class="asset-tags">#户外出行 #门店引流</div>
+                   </div>
+                 </article>
+ 
+                 <article class="asset-card">
+                   <div class="thumb thumb-4">
+                     <div class="score-badge">合规评分：9.2</div>
+                   </div>
+                   <div class="asset-body">
+                     <div class="asset-title">产品卖点图文 · 小红书笔记</div>
+                     <div class="asset-meta">
+                       <span class="badge"><span class="dot ok"></span>已通过</span>
+                       <span class="badge"><span class="dot"></span>应用：种草</span>
+                     </div>
+                     <div class="asset-tags">#科学喂养 #金领冠珍护</div>
+                   </div>
+                 </article>
+               </div>
+             </section>
+           </div>
+         </section>
+ 
+         <section class="card pad" style="margin-top:12px" data-tab-panel="createHubTab" data-tab-name="ai" hidden aria-label="AI能力聚合">
+           <div class="note">占位：后续可汇总文案/图片/视频生成能力、模板、配额与使用统计。</div>
+         </section>
+       </main>
+     </div>
+   </div>
+ 
+   <dialog class="modal" id="uploadLocal" aria-label="本地上传">
+     <div class="modal-head">
+       <div class="modal-title">本地上传</div>
+       <button class="btn ghost" data-close>关闭</button>
+     </div>
+     <form class="modal-body vstack" data-toast="已上传（原型）">
+       <label class="field">选择文件 <input type="text" placeholder="原型不读取本地文件" /></label>
+       <label class="field">归类文件夹
+         <select>
+           <option>全部</option>
+           <option>视频</option>
+           <option>图文</option>
+           <option>AI合拍模板</option>
+         </select>
+       </label>
+       <label class="field">是否提交审核
+         <select>
+           <option>是</option>
+           <option>否</option>
+         </select>
+       </label>
+       <div class="modal-foot">
+         <button class="btn" type="button" data-close>取消</button>
+         <button class="btn primary" type="submit">上传</button>
+       </div>
+     </form>
+   </dialog>
+ 
+  <script src="./assets/app.js"></script>
+ </body>
+ </html>

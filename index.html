@@ -1,0 +1,40 @@
+ <!doctype html>
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>营销内容与数据管理系统</title>
+   <link rel="stylesheet" href="./assets/app.css" />
+ </head>
+ <body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./tasks_calendar.html">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>营销内容与数据管理系统</span>
+      </a>
+      <div class="top-actions">
+        <span class="chip">默认入口：营销日历</span>
+      </div>
+    </header>
+    <main class="content" aria-label="主内容">
+      <div class="card pad">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">正在进入营销日历…</h1>
+            <p class="page-sub">若未自动跳转，请点击下方按钮。</p>
+          </div>
+          <div class="hstack">
+            <a class="btn primary" href="./tasks_calendar.html">进入营销日历</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    setTimeout(() => location.replace("./tasks_calendar.html"), 50);
+  </script>
+  <script src="./assets/app.js"></script>
+ </body>
+ </html>
